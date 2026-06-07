@@ -1,0 +1,29 @@
+<?php
+session_start();
+$level = $_SESSION['level'];
+require_once '../../config/db_connect.php';
+$kelas=$_GET['kelas'];
+$mpid=$_GET['mpid'];
+$smt=$_GET['smt'];
+$peta=$_GET['peta'];
+$tema=$_GET['tema'];
+$kd=$_GET['kd'];
+$ab=substr($kelas,0,1);
+
+	if($peta==3){
+		echo '<select class="form-select" id="jns" name="jns">';
+		echo '<option value="0">Pilih Jenis</option>';
+		echo "<option value='tls'>Ulangan</option>";
+		echo "<option value='tgs1'>Tugas</option>";
+		echo "<option value='lsn'>Lisan</option>";
+		echo '</select>';
+	}
+	if($peta==4){
+		echo '<select class="form-select" id="jns" name="jns">';
+		echo '<option value="0">Pilih Jenis</option>';
+		echo "<option value='prak'>Praktek</option>";
+		echo "<option value='proy'>Proyek</option>";
+		echo "<option value='port'>Portofolio</option>";
+		echo '</select>';
+	}
+?>
